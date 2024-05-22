@@ -1,5 +1,4 @@
 # C++
-***(Modulo 00)***
 
 * ## Index
   1. **[Namespaces](#namespaces)**
