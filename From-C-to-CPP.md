@@ -1,4 +1,4 @@
-# CPP (from C to C++98)
+# From C to C++98
 ***Resumo de conceitos básicos de C/C++98***
 ## Nova forma de instanciar variáveis:
 ```cpp
