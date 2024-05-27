@@ -2,7 +2,7 @@
 ***Resumo de conceitos básicos de C/C++98***
 ## Nova forma de instanciar variáveis:
 ```cpp
-chat var("myvariable");
+string var("myvariable");
 ```
 
  ## Operador condicional ( ? )
