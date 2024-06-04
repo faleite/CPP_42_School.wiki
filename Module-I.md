@@ -1,19 +1,19 @@
 # C++
 
-* ## Index
-  1. **[Namespaces](#namespaces)**
-  2. **[Stdio streams](#stdio-streams)**
-  3. **[Class and instance](#class-and-instance)**
-  4. **[Member attributes and member function](#member-attributes-and-member-function)**
-  5. **[This 'pointer' (the keyword self)](#this-pointer-the-keyword-self)**
-  6. **[Initialization list](#initialization-list)**
-  7. **[Const](#const)**
-  8. **[Visibility](#visibility)**
-  9. **[Class vs struct](#class-vs-struct)**
-  10. **[Accessors (getters and setters)](#accessors-getters-and-setters)**
-  11. **[Comparisons (estrutural vs. física)](#comparisons-estrutural-vs-física)**
-  12. **[Non member attributes and non member functions](#non-member-attributes-and-non-member-functions)**
-  13. **[Pointers to members](#pointers-to-members)**
+## Index
+01. **[Namespaces](#namespaces)**
+02. **[Stdio streams](#stdio-streams)**
+03. **[Class and instance](#class-and-instance)**
+04. **[Member attributes and member function](#member-attributes-and-member-function)**
+05. **[This 'pointer' (the keyword self)](#this-pointer-the-keyword-self)**
+06. **[Initialization list](#initialization-list)**
+07. **[Const](#const)**
+08. **[Visibility](#visibility)**
+09. **[Class vs struct](#class-vs-struct)**
+10. **[Accessors (getters and setters)](#accessors-getters-and-setters)**
+11. **[Comparisons (estrutural vs. física)](#comparisons-estrutural-vs-física)**
+12. **[Non member attributes and non member functions](#non-member-attributes-and-non-member-functions)**
+13. **[Pointers to members](#pointers-to-members)**
 
 ## Namespaces
 - **Namespaces** são usados para organizar o código em grupos lógicos e evitar conflitos de nomes em grandes projetos. Eles permitem que você defina um escopo que contém identificadores (nomes de variáveis, tipos, funções, etc.) de forma que esses identificadores não colidam com nomes iguais definidos em outros escopos ou namespaces. Isso é particularmente útil em projetos grandes ou ao utilizar várias bibliotecas que podem ter definido os mesmos nomes para suas funções ou variáveis.
