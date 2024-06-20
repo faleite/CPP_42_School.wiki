@@ -105,7 +105,7 @@ public:
 - Ser capaz de alterar o nível de acesso dos membros herdados em uma classe derivada oferece um certo grau de flexibilidade, mas lembre-se de que **você só pode tornar o nível de acesso mais rigoroso**, não pode relaxar o nível de acesso especificador na classe base.
 
 ***Efeito do especificador de classe base na acessibilidade de membros herdados***
-[<img align="center" src="https://github.com/faleite/42cpp03/blob/main/dchttps://github.com/faleite/42cpp03/blob/main/dcs/access_specifier.png" width="75%"/>](https://github.com/faleite/42cpp03/blob/main/dchttps://github.com/faleite/42cpp03/blob/main/dcs/access_specifier.png)
+[<img align="center" src="https://github.com/faleite/42cpp03/blob/main/dcs/access_specifier.png" width="75%"/>](https://github.com/faleite/42cpp03/blob/main/dcs/access_specifier.png)
 
 - Em resumo, você precisa considerar dois aspectos ao definir uma hierarquia de classes: **os especificadores de acesso para os membros de cada classe e o especificador de acesso da classe base em cada classe derivada.**
 
@@ -114,7 +114,7 @@ public:
 ## multiple inheritance
 - Uma classe derivada pode ter quantas classes base diretas forem necessárias para um aplicativo. Isso é chamado de `multiple inheritance` oposto a `single inheritance`, em que uma única classe base é usada. A herança múltipla é usada com muito menos frequência do que a herança única e é melhor evitada tanto quanto possível.
 
-***m exemplo de herança múltipla***
+***exemplo de herança múltipla***
 [<img align="center" src="https://github.com/faleite/42cpp03/blob/main/dcs/multiple_inheritance.png" width="75%"/>](https://github.com/faleite/42cpp03/blob/main/dcs/multiple_inheritance.png)
 
 
