@@ -188,7 +188,7 @@ The Matrix Reloaded (2003)
 The Matrix Revolutions (2003)
 ```
 
-## Resumo de possíveis combinações de ponteiros e membros de estrutura:
+### Resumo de possíveis combinações de ponteiros e membros de estrutura:
 Expressão |O que é avaliado |Equivalente
 ----------|-----------------|------------
 a.b	 |Membro b do objeto a |	
@@ -197,7 +197,7 @@ a->b |Membro b do objeto apontado por a |(*a).b
 
 Em C++ (não em C, pois C não possui classes), tanto `class` quanto `struct` são usados para definir tipos de dados compostos. No entanto, existem algumas diferenças sutis entre os dois, especialmente no que diz respeito à visibilidade padrão dos membros.
 
-### Diferenças entre `class` e `struct` em C++
+## Diferenças entre `class` e `struct` em C++
 
 1. **Visibilidade Padrão:**
    - **`struct`:** Os membros (dados e funções) são públicos por padrão.
