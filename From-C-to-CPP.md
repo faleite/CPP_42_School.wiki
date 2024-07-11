@@ -195,5 +195,104 @@ a.b	 |Membro b do objeto a |
 a->b |Membro b do objeto apontado por a |(*a).b
 *a.b |Valor apontado pelo membro b do objeto a |*(a.b)
 
+Em C++ (não em C, pois C não possui classes), tanto `class` quanto `struct` são usados para definir tipos de dados compostos. No entanto, existem algumas diferenças sutis entre os dois, especialmente no que diz respeito à visibilidade padrão dos membros.
+
+### Diferenças entre `class` e `struct` em C++
+
+1. **Visibilidade Padrão:**
+   - **`struct`:** Os membros (dados e funções) são públicos por padrão.
+   - **`class`:** Os membros (dados e funções) são privados por padrão.
+
+   ```cpp
+   struct ExampleStruct {
+       int data;           // Público por padrão
+       void func() {}      // Público por padrão
+   };
+
+   class ExampleClass {
+       int data;           // Privado por padrão
+       void func() {}      // Privado por padrão
+   };
+   ```
+
+2. **Uso Comum:**
+   - **`struct`:** Geralmente usado para estruturas de dados simples, onde todos (ou a maioria) dos membros são públicos.
+   - **`class`:** Geralmente usado para definições de objetos mais complexos, onde o encapsulamento (ocultar dados) é importante.
+
+### Similaridades entre `class` e `struct`
+
+1. **Membros Privados e Públicos:**
+   Ambos podem ter membros públicos, privados e protegidos, mas você deve especificar explicitamente se quiser algo diferente do padrão.
+
+   ```cpp
+   struct ExampleStruct {
+       public:
+           int publicData;
+       private:
+           int privateData;
+   };
+
+   class ExampleClass {
+       public:
+           int publicData;
+       private:
+           int privateData;
+   };
+   ```
+
+2. **Herança:**
+   Ambos suportam herança, mas há uma diferença na visibilidade padrão da herança.
+   - **`struct`:** A herança é pública por padrão.
+   - **`class`:** A herança é privada por padrão.
+
+   ```cpp
+   struct BaseStruct {};
+
+   struct DerivedStruct : BaseStruct {};   // Herança pública por padrão
+
+   class BaseClass {};
+
+   class DerivedClass : BaseClass {};      // Herança privada por padrão
+   ```
+
+3. **Funções-Membro e Construtores/Destrutores:**
+   Ambos podem ter funções-membro, incluindo construtores, destrutores e funções virtuais.
+
+   ```cpp
+   struct ExampleStruct {
+       ExampleStruct() {}
+       ~ExampleStruct() {}
+       void func() {}
+   };
+
+   class ExampleClass {
+       ExampleClass() {}
+       ~ExampleClass() {}
+       void func() {}
+   };
+   ```
+
+### Em C
+
+Em C, só existe `struct` e ela é usada apenas para agrupar variáveis sob um mesmo nome, com todos os membros sendo públicos por padrão. Não há suporte para funções-membro, herança, ou encapsulamento como em C++.
+
+```c
+struct ExampleStruct {
+    int data;
+};
+
+void func(struct ExampleStruct *s) {
+    // Acessa os membros diretamente, pois são todos públicos.
+    s->data = 10;
+}
+```
+
+### Resumo
+
+- **Visibilidade Padrão:** `struct` tem membros públicos por padrão, enquanto `class` tem membros privados por padrão.
+- **Uso Comum:** `struct` é geralmente usado para dados simples e `class` para objetos mais complexos com encapsulamento.
+- **Herança:** Em `struct`, a herança é pública por padrão; em `class`, é privada por padrão.
+- **C:** Em C, `struct` é usado apenas para agrupar variáveis, sem suporte para funções-membro ou herança.
+
 ## [Union](https://cplusplus.com/doc/oldtutorial/other_data_types/)
 
