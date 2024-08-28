@@ -1,17 +1,9 @@
-```
-::::██████╗██████╗:██████╗::::::: 
-:::██╔════╝██╔══██╗██╔══██╗::::::
-:::██║:::::██████╔╝██████╔╝::::::
-:::██║:::::██╔═══╝ ██╔═══╝ ::::::
-:::╚██████╗██║:::::██║:::::::::::
-::::╚═════╝╚═╝:::::╚═╝:::::::::::
-```
+# C++ Programming
 
-*This is designed to help you understand the specifities\
-of the language when compared to C. Time to dive into\
-Object Oriented Programming!*
+*This is designed to help you understand the specifities of the language when\
+compared to C. Time to dive into Object Oriented Programming!*
 
-# Index
+## Index
 01. **[From C to C++](./From-C-to-C++.md)**
 02. **[Module I](./Module-I.md)**
 03. **[Module II](./Module-II.md)**
