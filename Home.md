@@ -12,4 +12,5 @@ compared to C. Time to dive into Object Oriented Programming!*
 06. **[Module V](https://github.com/faleite/CPP_42_School/wiki/Module-V)**
 07. **[Module VI](https://github.com/faleite/CPP_42_School/wiki/Module-VI)**
 08. **[Module VII](https://github.com/faleite/CPP_42_School/wiki/Module-VII)**
-09. **[Roadmap](https://faleite.github.io/cpp)**
+09. **[Module VIII](https://github.com/faleite/CPP_42_School/wiki/Module-VIII)**
+10. **[Roadmap](https://faleite.github.io/cpp)**
