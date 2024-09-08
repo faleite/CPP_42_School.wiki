@@ -6,6 +6,7 @@
 01. **[Nested classes](#nested-classes)**
 02. **[Exceptions](#exceptions)**
 03. **[Resources](#resources)**
+04. **[stdexcept](#stdexcept)**
 <!-- 03. **[Unhandled exceptions]()**
 04. **[Code that causes an exeception to be thrown]()**
 05. **[Nested try blocks]()**
@@ -242,6 +243,96 @@ Neste exemplo, a classe `MyException` é uma exceção personalizada que herda d
 ### Conclusão
 
 Exceções são uma ferramenta poderosa em C++98 para tratar erros de forma robusta e estruturada. Elas permitem que o código principal permaneça limpo e focado em sua lógica principal, enquanto o tratamento de erros é delegado a blocos específicos de código. Além disso, exceções ajudam a garantir que os recursos sejam gerenciados adequadamente, evitando vazamentos e outros problemas relacionados.
+
+[↑ Index ↑](#index)
+
+## stdexcept
+
+Em C++, a biblioteca padrão oferece um conjunto de **classes de exceção** para tratar diferentes tipos de erros que podem ocorrer durante a execução do programa. Essas exceções são organizadas em duas categorias principais: **erros lógicos** (*logic errors*) e **erros em tempo de execução** (*runtime errors*). A maneira como essas exceções são lançadas e tratadas é similar, mas elas representam diferentes tipos de problemas. Vamos analisar como elas funcionam e como o tratamento delas pode ser feito.
+
+*stdexcept* é um cabeçalho que fornece várias classes de exceção padrão, como `std::runtime_error`, `std::out_of_range`, `std::invalid_argument`, entre outras. Essas classes são úteis para representar diferentes tipos de erros e fornecer informações detalhadas sobre o que deu errado.*
+
+### 1. **Erros Lógicos (Logic Errors)**
+
+Erros lógicos representam falhas que normalmente indicam um erro de programação, ou seja, situações onde o código está incorreto, mas o erro pode ser detectado durante a execução. Essas exceções pertencem à classe base `std::logic_error`.
+
+#### Subtipos de erros lógicos:
+
+- **`logic_error`**: Classe base para todos os erros lógicos. Pode ser lançada diretamente ou através de seus subtipos.
+  
+- **`domain_error`**: Usada quando uma função é chamada com um valor que não pertence ao domínio permitido.
+  - Exemplo: calcular a raiz quadrada de um número negativo.
+
+- **`invalid_argument`**: Lançada quando um argumento inválido é passado para uma função.
+  - Exemplo: passar uma string vazia onde uma string válida é esperada.
+
+- **`length_error`**: Usada quando uma operação excede o limite de tamanho permitido (como ao tentar alocar mais memória do que o disponível).
+  
+- **`out_of_range`**: Usada para acessar um elemento fora dos limites de um contêiner, como um array ou vector.
+  - Exemplo: acessar o índice 10 de um array que tem apenas 5 elementos.
+
+### 2. **Erros de Tempo de Execução (Runtime Errors)**
+
+Erros de tempo de execução representam condições anômalas que ocorrem enquanto o programa está em execução. Eles são detectados somente durante a execução e não necessariamente indicam um erro de programação. Esses erros pertencem à classe base `std::runtime_error`.
+
+#### Subtipos de erros de tempo de execução:
+
+- **`runtime_error`**: Classe base para todos os erros em tempo de execução.
+
+- **`range_error`**: Usada quando um valor ultrapassa o intervalo válido para uma operação.
+  - Exemplo: uma função que retorna um número fora do intervalo permitido por algum cálculo.
+
+- **`overflow_error`**: Lançada quando ocorre um overflow aritmético.
+  - Exemplo: um número inteiro positivo que excede o valor máximo representável pelo tipo.
+
+- **`underflow_error`**: Lançada quando ocorre um underflow aritmético.
+  - Exemplo: o inverso de um `overflow`, como quando um número fica abaixo do valor mínimo representável.
+
+### Como essas exceções são tratadas?
+
+Todas essas exceções seguem o mesmo **mecanismo de tratamento de exceções em C++**, mas cada tipo de exceção é projetado para representar um erro específico.
+
+#### 1. **Lançamento de Exceções**
+Para lançar qualquer uma dessas exceções, usa-se a palavra-chave `throw`. Por exemplo:
+
+```cpp
+throw std::out_of_range("Index is out of range");
+```
+
+#### 2. **Tratamento de Exceções**
+O tratamento de exceções é feito com os blocos `try`, `catch` e `throw`. Uma exceção é lançada dentro de um bloco `try`, e um bloco `catch` correspondente captura e trata o erro. Você pode capturar a exceção como uma referência a um objeto da classe base (`std::exception`) ou usar capturas mais específicas.
+
+Exemplo de tratamento de exceções:
+
+```cpp
+#include <iostream>
+#include <stdexcept> // Para as classes de exceção padrão
+
+int main() {
+    try {
+        throw std::out_of_range("Index is out of range");
+    }
+    catch (const std::out_of_range& e) {
+        std::cerr << "Out-of-range error: " << e.what() << std::endl;
+    }
+    catch (const std::exception& e) {
+        std::cerr << "General error: " << e.what() << std::endl;
+    }
+    return 0;
+}
+```
+
+#### 3. **Comportamento Diferente ou Apenas Mensagens Diferentes?**
+
+O **comportamento** dessas exceções no tratamento é essencialmente o mesmo — elas são capturadas e tratadas em blocos `catch`. O que muda é **o tipo de exceção lançada e a mensagem associada**. Cada exceção é projetada para representar um tipo específico de erro, permitindo que o código seja mais expressivo e específico sobre o que deu errado.
+
+### Resumo:
+
+- **Classes de Erros Lógicos**: Representam erros de programação (como `std::out_of_range`, `std::invalid_argument`), que podem ser detectados durante o desenvolvimento.
+- **Classes de Erros em Tempo de Execução**: Representam problemas que surgem durante a execução do programa (como `std::overflow_error`, `std::underflow_error`).
+- **Mecanismo de Tratamento**: O mecanismo de tratamento de exceções (`try`-`catch`) é o mesmo para todos os tipos de exceções, mas o tipo específico de exceção fornece informações mais detalhadas sobre o erro.
+
+Cada tipo de exceção define um erro específico, mas o mecanismo para lidar com elas é o mesmo, e as mensagens de erro (`e.what()`) ajudam a identificar o que causou a exceção.
 
 [↑ Index ↑](#index)
 
